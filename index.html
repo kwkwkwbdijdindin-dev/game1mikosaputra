@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Tiba-Tiba Aja Kepikiran Bikin Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#21124a;--card:rgba(255,255,255,.95);--ink:#3a1a2e;--pk:#ff3d8b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:rgba(40,24,66,.96);--ink:#ffeaf4}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
+#c{display:block;margin:0 auto;width:min(100vw,177vh);height:auto}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,120,190,.55),rgba(60,20,140,.75));z-index:5;padding:16px}
+.card{background:var(--card);border-radius:24px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+h1{margin:0;font-size:38px;color:var(--pk);letter-spacing:2px}.sub{margin:2px 0 10px;font-weight:700}.card p{line-height:1.5;margin:8px 0}
+.btn{width:100%;padding:13px;border:0;border-radius:16px;background:linear-gradient(90deg,#ff3d8b,#ff8a3d);color:#fff;font-size:18px;font-weight:700;cursor:pointer;margin-top:6px}
+#talk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--card);border-radius:18px;padding:12px 16px;z-index:6;display:none;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#who{font-size:15px}#txt{margin:6px 0;font-size:16px;line-height:1.45;min-height:70px}#talk small{opacity:.6}
+#ch{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);z-index:7;display:none}
+#pad{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:none;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:3}
+#pad div{display:flex;gap:10px;pointer-events:auto}
+#pad button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:24px;touch-action:none}
+#pad #bj{width:84px;height:84px;background:rgba(255,61,139,.8);color:#fff;font-size:15px;font-weight:700}#pad #bf,#pad #bg{width:54px;height:54px;font-size:22px;background:rgba(255,200,60,.85)}#pad #bg{background:rgba(255,120,60,.85);font-size:16px;font-weight:700}
+#nar,#pv,#sk{display:none!important}#vid{padding:0!important}body.play #pad{display:flex}#qt{position:fixed;top:14%;left:50%;transform:translateX(-50%);background:rgba(255,61,139,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:4;display:none;max-width:84%;text-align:center;line-height:1.4}
+</style></head><body>
+<canvas id="c" width="800" height="450"></canvas>
+<div id="vid" class="ov" style="background:#000;z-index:9;flex-direction:column;color:#fff;text-align:center"><video id="v" playsinline style="display:none;max-width:100%;max-height:80%"></video><div id="nar" style="font-size:20px;line-height:1.6;max-width:340px;min-height:110px"></div><button id="pv" class="btn" style="max-width:290px">▶ Putar video “About You”</button><button id="sk" style="display:none;margin-top:14px;background:none;border:0;color:#fff;opacity:.7;font-size:15px">Lewati ▸</button></div>
+<div id="title" class="ov"><div class="card"><h1 style="font-size:26px;line-height:1.25">Tiba-Tiba Aja Kepikiran Bikin Game</h1><div class="sub">Raka &amp; Silvia 💕</div>
+<p>Silvia terjebak kabut kelabu di ujung jalan bunga. Raka punya <b>6 nyawa ❤️</b> untuk menyelamatkannya. Lompati duri, injak si Bayang, kumpulkan hati.</p>
+<button id="go" class="btn">Mulai ❤</button><p style="font-size:12px;opacity:.7">Musik: lagu.mp3 · ◀ ▶ gerak · Lompat 1x = lompat biasa, <b>klik 2x = lompat tinggi</b> · 🔫 tembak · 💣 granat (isi ulang 3 detik)</p></div></div>
+<div id="qt"></div><div id="talk"><b id="who"></b><div id="txt"></div><small>ketuk untuk lanjut ▾</small></div><div id="ch"></div>
+<div id="pad"><div><button data-k="L">◀</button><button data-k="R">▶</button></div><div><button id="bf" data-k="F">🔫</button><button id="bg" data-k="G">💣</button><button id="bj" data-k="J">LOMPAT</button></div></div>
+<div id="over" class="ov" style="display:none"><div class="card"><h1 style="font-size:32px">Nyawa Habis 💔</h1><p>Silvia masih menunggumu, Raka. Jangan menyerah, cinta butuh perjuangan!</p><button class="btn" onclick="location.reload()">Coba lagi ❤</button></div></div><div id="end" class="ov" style="display:none"><div class="card"><h1 style="font-size:34px">TAMAT 💑</h1><p id="endt"></p><button class="btn" onclick="location.reload()">Main lagi 💕</button></div></div>
+<script>
+const $=id=>document.getElementById(id),R=Math.random,cv=$('c'),g=cv.getContext('2d'),W=800,HH=450;
+let AC;function snd(f=660,d=.1,t='sine',v=.09){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=t;o.frequency.value=f;a.gain.value=v;a.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+addEventListener('pointerdown',()=>snd(500+R()*400,.08));
+let bgm,fb=0;
+function synth(){if(fb)return;fb=1;const m=[523,659,784,659,698,880,784,659,587,698,880,698,659,784,1046,784],b=[131,131,175,175,147,147,196,196];let i=0;setInterval(()=>{snd(m[i%16],.22,'triangle',.05);if(i%2==0)snd(b[(i>>1)%8],.45,'sine',.07);i++},230)}
+function music(){try{bgm=new Audio('lagu.mp3');bgm.loop=true;bgm.volume=.55;bgm.onerror=synth;const p=bgm.play();if(p)p.catch(synth)}catch(e){synth()}}
+// level
+let LEN=4300;const GY=360,solids=[],spikes=[],springs=[],en=[],hearts=[],cps=[],mv={x:-999,y:340,w:90,h:14,ox:0,r:40,dx:0,pl:1};
+let sd=1;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+function mk(n){const L=LV[n],N=L.sc.length;sd=n*7+3;[solids,spikes,springs,en,hearts,cps].forEach(a=>a.length=0);LEN=L.len;
+const dif=[1,1.1,1.25,.5][n],sw=(LEN-(N-1)*170)/N;let x=0;
+for(let i=0;i<N;i++){const gap=i==1?220:150,w=i==N-1?LEN-x:sw,e=x+w;solids.push({x,y:GY,w,h:100});
+for(let k=0,m=Math.round((1+rn())*dif);k<m;k++){const sx=x+200+rn()*(w-420);if(sx<e-130)spikes.push(sx|0)}
+if(dif>.6){en.push({k:0,x:x+150,y:GY-28,w:30,h:28,a:x+100,b:e-80,d:0,s:50});if(i%2)en.push({k:1,cx:x+w/2,x:x+w/2,y0:240,y:240,r:90,w:34,h:22,d:0,t:rn()*6})}
+const px=x+w/2-50;solids.push({x:px,y:(270+rn()*30)|0,w:(100+rn()*40)|0,h:16,pl:1});hearts.push({x:px+50,y:215,c:0});
+for(let hx=x+80;hx<e-60;hx+=130)hearts.push({x:hx,y:310,c:0});
+if(n!=3&&rn()<.6)springs.push((x+w*.7)|0);
+cps.push({x:i==N-1?LEN-150:e-70,d:0});
+if(i==1){mv.ox=e+gap/2-45;mv.x=mv.ox;solids.push(mv)}
+x=e+gap}}
+function nextLv(){if(S.lv==0)S.co=1;S.lv++;S.lives=6;mk(S.lv);p.x=60;p.y=280;p.vx=p.vy=0;hist.length=0;bul.length=gre.length=0;S.cp={x:60};say(LV[S.lv].intro)}
+const D0=[
+[['S','Raka, masih ingat pertama kali kita bertemu? Hujan deras, dan kamu meminjamkan payungmu.'],['R','Ingat banget, Silvia. Payungnya kecil, tapi cukup untuk kita berdua.'],['S','Sejak hari itu aku berharap hujan lebih sering turun.']],
+[['R','Silvia, setiap rintangan terasa ringan karena aku tahu kamu menungguku di ujung jalan.'],['S','Aku selalu menunggu. Hatiku sudah lama berlari ke arahmu.'],['R','Kalau begitu aku tidak boleh berhenti.']],
+[['S','Dulu aku takut jatuh cinta. Takut terluka, takut ditinggalkan.'],['R','Aku tidak akan pergi. Kalau kamu lelah, aku akan jadi tempatmu bersandar.'],['S','Bersamamu, rasanya seperti pulang ke rumah.']],
+[['R','Kamu tahu apa yang paling kusuka? Senyummu di pagi hari, sebelum dunia sempat membuatmu lelah.'],['S','Dan aku suka caramu menggenggam tanganku, seolah aku hal paling berharga.'],['R','Memang begitu. Sebentar lagi aku sampai, tunggu aku ya.']],
+[['S','Kamu datang juga... aku bangga sekali padamu.'],['R','Aku sudah berlari melewati duri dan hari-hari kelabu, demi satu hal ini.'],['R','Silvia, maukah kamu bersamaku selamanya? 💍']]];
+const D=[
+[['N','Kabut kelabu menyelimuti jalan bunga. Dari ujung sana, Silvia memanggil lirih namamu.'],['S','Raka... masih ingat pertama kali kita bertemu? Hujan deras, dan kamu meminjamkan payungmu.'],['R','Ingat banget, Silvia. Payungnya kecil, tapi cukup untuk kita berdua.'],['S','Sejak hari itu aku berharap hujan lebih sering turun.'],['R','Tunggu aku. Aku akan membawamu pulang.']],
+[['N','Duri dan bayangan sedih sudah terlewati. Di antara kelopak bunga, suara Silvia terdengar lagi.'],['R','Silvia, setiap rintangan terasa ringan karena aku tahu kamu menungguku.'],['S','Aku selalu menunggu. Hatiku sudah lama berlari ke arahmu.'],['R','Kalau hatimu berlari, aku tidak boleh berjalan pelan.'],['S','Hati-hati ya, Raka. Aku mau kamu selamat, bukan cuma sampai.']],
+[['N','Angin senja membawa wangi bunga. Langkah Raka mulai lelah, tapi hatinya hangat.'],['S','Dulu aku takut jatuh cinta. Takut terluka, takut ditinggalkan.'],['R','Aku tidak akan pergi. Kalau kamu lelah, aku akan jadi tempatmu bersandar.'],['S','Bersamamu, rasanya seperti pulang ke rumah.'],['R','Rumahmu akan selalu ada di dalam aku, Silvia.']],
+[['N','Langit memerah keemasan. Hampir sampai. Dari kejauhan tampak siluet Silvia memegang sepucuk surat.'],['R','Kamu tahu apa yang paling kusuka? Senyummu di pagi hari, sebelum dunia membuatmu lelah.'],['S','Dan aku suka caramu menggenggam tanganku, seolah aku hal paling berharga.'],['R','Memang begitu. Kamu bintang yang kutemukan di hari paling gelap.'],['S','Cepat datang ya... aku ingin memelukmu.']],
+[['N','Kabut kelabu menghilang. Silvia berdiri di bawah lentera bunga, matanya berkaca-kaca.'],['S','Kamu datang juga... aku bangga sekali padamu.'],['R','Aku berlari melewati duri dan hari-hari kelabu, demi satu hal ini: kamu.'],['S','Mulai sekarang kamu tak perlu berlari sendirian. Ayo, kita lewati semuanya bersama!'],['N','Silvia kini bergabung! Ia mengikuti Raka dan melempar hati ke musuh di depan. 💞']]];
+const LV=[
+{len:4300,night:1,sky:['#4a2fe0','#ff6bb5','#ffd36b'],sun:'#fff3a8',mt:['#8a3fd6','#c04fd0'],gt:'#3ee6a8',gb:['#a35bff','#4b1fa8'],goal:'💌',
+intro:[['N','Level 1: Jalan Bunga Senja. Raka memutuskan berlari menuju seseorang yang selalu ada di pikirannya.'],['N','“Cintaku sedalam lautan; makin banyak kuberi, makin banyak kumiliki.” — William Shakespeare, Romeo dan Juliet (terjemahan bebas)']],sc:D},
+{len:3600,sky:['#1ea7ff','#8be4ff','#fff1c9'],sun:'#ffffff',mt:['#4fb0e8','#8fd8f5'],gt:'#ffe08a',gb:['#ffcf70','#d9902f'],goal:'🏝️',
+intro:[['N','Level 2: Pantai Fajar. Raka dan Silvia kini berlari berdampingan. Tawa mereka mengalahkan suara ombak. Mereka bermain bersama!'],['N','“Aku tak sanggup menahan diri: betapa aku mengagumi dan mencintaimu.” — Jane Austen, Pride and Prejudice (terjemahan bebas)']],
+sc:[[['N','Silvia tertawa dan menarik tangan Raka. Mereka berlomba melompati ombak.'],['S','Raka, kejar aku kalau bisa!'],['R','Dengan senang hati. Bahkan kalau kamu berlari sampai ujung dunia.']],
+[['N','Mereka mengumpulkan kerang dan hati, saling melempar tawa seperti anak kecil.'],['S','Kemarin aku masih sendirian, sekarang aku punya kamu. Rasanya aneh... tapi indah.'],['R','Dan aku punya alasan untuk bangun pagi.']],
+[['N','Fajar mewarnai langit jingga. Mereka duduk berdampingan menatap laut.'],['S','Seperti Mr. Darcy, aku tak sanggup menahan diri: aku mengagumimu, Raka.'],['R','Kalau begitu izinkan aku menjawab: aku mencintaimu, Silvia. Ayo ke tempat yang lebih tenang.']]]},
+{len:3600,night:1,sky:['#0a1440','#2a3f8f','#8a74d6'],sun:'#e8f0ff',mt:['#4a5fb0','#7c8fe0'],gt:'#ffffff',gb:['#9db4ff','#4a5fb0'],goal:'🏠',
+intro:[['N','Level 3: Hutan Salju dan Lentera. Malam turun, salju berjatuhan, dan hangat tangan menuntun langkah mereka.'],['N','“Akhirnya kutemukan yang benar-benar bisa kucintai: kamu.” — Charlotte Brontë, Jane Eyre (terjemahan bebas)']],
+sc:[[['N','Salju turun lembut. Lentera kecil menyala di sepanjang jalan setapak hutan.'],['S','Dingin ya? Pinjam tanganmu.'],['R','Tanganku selalu milikmu.']],
+[['N','Mereka berbagi syal dan secangkir cokelat hangat, saling bercerita tentang mimpi.'],['S','Aku ingin punya rumah kecil dengan jendela besar.'],['R','Dan aku ingin ada kamu di balik jendela itu setiap pagi.']],
+[['N','Aurora menari di langit. Di sela pepohonan tampak atap rumah mungil dengan lampu menyala.'],['R','Seperti Jane Eyre, aku akhirnya menemukan yang benar-benar kucintai: kamu.'],['S','Ayo pulang, Raka. Rumah kita sudah menunggu.']]]},
+{len:3200,sky:['#ffb199','#ffd6a5','#fff3d6'],sun:'#fff1a8',mt:['#e59a7a','#f2b896'],gt:'#7bc47f',gb:['#c98b5a','#8a5a36'],goal:'🏡',
+intro:[['N','Level 4: Rumah Kita. Raka dan Silvia kini hidup bersama di rumah kecil yang mereka bangun dengan cinta.'],['N','“Apa pun bahan jiwa kita, jiwaku dan jiwanya sama.” — Emily Brontë, Wuthering Heights (terjemahan bebas)']],
+sc:[[['N','Pagi pertama hidup bersama. Aroma roti dan kopi memenuhi dapur.'],['S','Selamat pagi, Raka. Kopinya tanpa gula, seperti biasa.'],['R','Selamat pagi, Silvia. Hari terbaik selalu dimulai dari suaramu.']],
+[['N','Mereka menanam bunga di halaman, mengecat dinding, dan menulis nama keduanya di pintu.'],['S','Rumah ini kecil, tapi penuh.'],['R','Penuh karena ada kamu.']],
+[['N','Senja turun. Lampu teras menyala hangat. Raka menggenggam tangan Silvia di halaman.'],['R','Kata Emily Brontë, jiwa kita dibuat dari bahan yang sama. Aku percaya itu.'],['R','Silvia, maukah kamu hidup bersamaku selamanya? 💍']]]}];
+// state
+const S={play:0,talk:0,t:0,score:0,deaths:0,lives:6,dead:0,cp:{x:60},fin:0,lv:0,co:0},p={x:60,y:300,w:26,h:40,vx:0,vy:0,on:0,f:1,rd:null,spr:0};
+const K={L:0,R:0,J:0,F:0,G:0};let jh=0,cam=0,parts=[],tt=0,gcd=0,ncd=0,sg=0;const hist=[],bul=[],gre=[],exp=[];
+function boom(x,y){exp.push({x,y,t:.45});snd(90,.4,'sawtooth',.2);burst(x,y,8,'🔥');en.forEach(e=>{if(!e.d&&Math.hypot(e.x+e.w/2-x,e.y+e.h/2-y)<120){e.d=1;S.score+=3;burst(e.x+15,e.y,5,'✨')}})}
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();K[k]=1};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>K[k]=0))});
+const km={ArrowLeft:'L',a:'L',ArrowRight:'R',d:'R',ArrowUp:'J',w:'J',' ':'J',f:'F',j:'F',g:'G',k:'G'};
+addEventListener('keydown',e=>{if(km[e.key])K[km[e.key]]=1});addEventListener('keyup',e=>{if(km[e.key])K[km[e.key]]=0});
+// dialog
+let q=[],qi=0,cb=null,typ=null,full='';
+const nm={R:'🧑 Raka',S:'👩 Silvia',N:'📖 Narasi'};
+function say(l,f){q=l;qi=0;cb=f;S.talk=1;K.L=K.R=K.J=0;$('talk').style.display='block';line()}
+function line(){const[w,t]=q[qi];$('who').textContent=nm[w];$('who').style.color=w=='R'?'#2f7bff':w=='S'?'#ff3d8b':'#8a5cf0';full=t;let k=0;clearInterval(typ);$('txt').textContent='';typ=setInterval(()=>{$('txt').textContent=full.slice(0,++k);if(k>=full.length)clearInterval(typ)},20)}
+$('talk').onclick=()=>{if($('txt').textContent.length<full.length){clearInterval(typ);$('txt').textContent=full;return}
+if(++qi>=q.length){$('talk').style.display='none';S.talk=0;cb&&cb()}else line()};
+$('go').onclick=()=>{$('title').style.display='none';document.body.classList.add('play');S.play=1;if(!bgm&&!fb)music();say(LV[0].intro)};
+const NAR=['Ada orang yang tak perlu dicari, sebab ia selalu tinggal di pikiran kita.','Raka dan Silvia: dua orang biasa yang berbagi hujan, payung kecil, dan tawa di bangku halte.','Setiap lagu yang diputar pelan selalu membawa satu nama: kamu.','Mereka pernah kehilangan arah, tapi hal-hal kecil menarik mereka pulang: pesan singkat, kopi hangat, dan senyum.','Hari ini Raka memutuskan berlari. Untuk Silvia. Untuk kita. 💕'];
+let ni;function toTitle(){clearInterval(ni);$('v').pause();$('vid').style.display='none'}
+function fbk(){if(fbk.on)return;fbk.on=1;$('v').style.display='none';music();let i=0;const f=()=>{if(i>=NAR.length){toTitle();return}$('nar').textContent=NAR[i++]};f();ni=setInterval(f,4500)}
+$('vid').onclick=()=>{const v=$('v');if(v.getAttribute('src')){toTitle();return}v.style.cssText='display:block;width:100%;height:100%;object-fit:contain';v.setAttribute('src','aboutyou.mp4');v.onended=toTitle;v.onerror=toTitle;v.play().catch(toTitle)};
+function burst(x,y,n,e){for(let i=0;i<n;i++)parts.push({x,y,vx:(R()-.5)*260,vy:-R()*260,t:1,e})}
+function qt(t,ms=3500){const e=$('qt');e.textContent=t;e.style.display='block';clearTimeout(qt.h);qt.h=setTimeout(()=>e.style.display='none',ms)}
+const SAD=['Jangan menyerah, Raka. Aku percaya padamu.','Bangkit lagi ya, aku masih menunggumu.','Setiap luka akan jadi cerita indah kita nanti.','Aku di sini, Raka. Satu langkah lagi.','Cintamu lebih kuat dari semua duri.'];
+const LOVE=['Raka: Setiap hati yang kukumpulkan, kupersembahkan untukmu, Silvia.','Silvia: Hatiku selalu berdetak menyebut namamu.','Raka: Bersamamu, dunia terasa seperti taman bunga.','Silvia: Kamu adalah doa yang dijawab semesta.','Raka: Kalau cinta punya warna, itu warna senyummu.'];
+function die(){if(S.dead)return;S.dead=.8;S.deaths++;S.lives--;snd(150,.5,'sawtooth',.18);burst(p.x+13,p.y+20,8,'💔');if(S.lives<=0){S.dead=0;S.play=0;K.L=K.R=K.J=0;$('over').style.display='flex'}else if(S.deaths%3==0)qt('💌 Silvia: '+SAD[S.deaths%SAD.length],2500)}
+const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function upd(dt){
+tt+=dt;const nx=mv.ox+Math.sin(tt*1.5)*mv.r;mv.dx=nx-mv.x;mv.x=nx;
+en.forEach(e=>{if(e.d)return;if(e.k){e.t+=dt;e.x=e.cx+Math.sin(e.t*1.4)*e.r;e.y=e.y0+Math.sin(e.t*3)*40}else{e.x+=e.s*dt;if(e.x<e.a||e.x>e.b)e.s=-e.s}});
+parts.forEach(a=>{a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=500*dt;a.t-=dt});parts=parts.filter(a=>a.t>0);for(let i=exp.length-1;i>=0;i--){exp[i].t-=dt;if(exp[i].t<=0)exp.splice(i,1)}
+if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;p.x=S.cp.x;p.y=280;p.vx=p.vy=0;p.rd=null}return}
+if(S.talk)return;
+gcd-=dt;ncd-=dt;sg-=dt;hist.push({x:p.x,y:p.y,f:p.f});if(hist.length>60)hist.shift();
+if(S.co&&sg<=0&&hist.length>25){const h=hist[hist.length-25];if(en.some(e=>!e.d&&Math.abs(e.x-h.x)<320&&Math.abs(e.y-h.y)<120&&(e.x-h.x)*h.f>0)){sg=1.1;bul.push({x:h.x+13+h.f*18,y:h.y+22,vx:h.f*560,t:0})}}
+if(K.F&&gcd<=0){gcd=.28;bul.push({x:p.x+13+p.f*18,y:p.y+22,vx:p.f*640,t:0});snd(320,.08,'square',.07)}
+if(K.G&&ncd<=0){ncd=3;gre.push({x:p.x+13,y:p.y+10,vx:p.f*270+p.vx*.3,vy:-380,t:0});snd(200,.12,'triangle',.1)}
+for(let i=bul.length-1;i>=0;i--){const b=bul[i];b.x+=b.vx*dt;b.t+=dt;for(const e of en)if(!e.d&&b.x>e.x&&b.x<e.x+e.w&&b.y>e.y&&b.y<e.y+e.h){e.d=1;b.t=9;S.score+=2;burst(e.x+15,e.y,5,'✨');snd(800,.1,'square',.07)}for(const s of solids)if(b.x>s.x&&b.x<s.x+s.w&&b.y>s.y&&b.y<s.y+s.h)b.t=9;if(b.t>1.2)bul.splice(i,1)}
+for(let i=gre.length-1;i>=0;i--){const n=gre[i];n.t+=dt;n.vy+=1200*dt;n.x+=n.vx*dt;n.y+=n.vy*dt;let hit=n.t>1.5;for(const s of solids)if(n.x>s.x&&n.x<s.x+s.w&&n.y>s.y&&n.y<s.y+s.h)hit=true;if(!hit)for(const e of en)if(!e.d&&Math.abs(n.x-e.x-e.w/2)<22&&Math.abs(n.y-e.y-e.h/2)<24)hit=true;if(hit){boom(n.x,n.y);gre.splice(i,1)}else if(n.y>HH+60)gre.splice(i,1)}
+const dir=(K.R?1:0)-(K.L?1:0);p.vx=dir*230;if(dir)p.f=dir;
+if(K.J&&!jh){jh=1;if(p.on){p.vy=-570;p.on=0;p.spr=0;p.dj=0;snd(760,.13,'square',.06)}else if(!p.dj){p.dj=1;p.vy=-790;p.spr=1;burst(p.x+13,p.y+40,5,'✨');snd(1250,.2,'square',.07)}}
+if(!K.J){jh=0;if(!p.spr&&p.vy<-220)p.vy=-220}
+p.vy=Math.min(900,p.vy+1500*dt);
+if(p.rd)p.x+=p.rd.dx;
+p.x+=p.vx*dt;if(p.x<0)p.x=0;
+for(const s of solids)if(ov(p,s)){if(p.vx>0||(p.rd&&p.rd.dx>0&&p.x<s.x))p.x=s.x-p.w;else p.x=s.x+s.w}
+p.y+=p.vy*dt;p.on=0;p.rd=null;
+for(const s of solids)if(ov(p,s)){if(p.vy>0){p.y=s.y-p.h;p.on=1;p.vy=0;p.spr=0;p.dj=0;if(s===mv)p.rd=s}else{p.y=s.y+s.h;p.vy=0}}
+if(p.y>HH+40)die();
+for(const x of spikes)if(ov(p,{x:x+6,y:GY-20,w:24,h:20}))die();
+for(const x of springs)if(ov(p,{x,y:GY-14,w:30,h:14})&&p.vy>0){p.vy=-820;p.spr=1;snd(980,.25,'square',.07)}
+for(const e of en){if(e.d||!ov(p,e))continue;if(p.vy>0&&p.y+p.h-e.y<22){e.d=1;p.vy=-430;burst(e.x+15,e.y,6,'✨');S.score+=3;snd(900,.15,'square',.07)}else die()}
+for(const h of hearts)if(!h.c&&Math.abs(p.x+13-h.x)<24&&Math.abs(p.y+20-h.y)<30){h.c=1;S.score++;burst(h.x,h.y,3,'💗');snd(1100,.1,'triangle',.08);if(S.score%24==0)qt(LOVE[(S.score/24|0)%LOVE.length],3000)}
+cps.forEach((c,i)=>{if(!c.d&&p.x>c.x){c.d=1;S.cp={x:c.x};const L=LV[S.lv];if(i==L.sc.length-1)say(L.sc[i],()=>S.lv==3?choose():nextLv());else if(i==L.sc.length>>1)say(L.sc[i].slice(0,3));else{snd(1200,.3,'triangle',.1);qt('🌷 Checkpoint',1500)}}});
+}
+function choose(){const c=$('ch');c.innerHTML='';c.style.display='block';S.talk=1;['Mau, selamanya 💞','Mau... aku juga sayang kamu 💕'].forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=()=>{c.style.display='none';say([['S','Mau, Raka. Aku mau selamanya bersamamu. 💞'],['N','Kelopak bunga beterbangan. Lagu di udara terdengar semakin merdu saat Raka memeluk Silvia erat.'],['R','Terima kasih sudah menungguku, Silvia. Mulai hari ini kita jalan bersama, apa pun rintangannya.'],['S','Asal bersamamu, setiap jalan terasa seperti taman bunga. Aku cinta kamu, Raka. 💖']],()=>{S.play=0;$('endt').textContent='Raka dan Silvia hidup bersama, bahagia selamanya! Hati terkumpul: '+S.score+' · Nyawa tersisa: '+S.lives+'/6 💑';$('end').style.display='flex'})};c.appendChild(b)})}
+// gambar
+function heart(x,y,s,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x,y-s*.2,x-s,y-s*.2,x-s,y+s*.4);g.bezierCurveTo(x-s,y+s*.9,x,y+s*1.1,x,y+s*1.4);g.bezierCurveTo(x,y+s*1.1,x+s,y+s*.9,x+s,y+s*.4);g.bezierCurveTo(x+s,y-s*.2,x,y-s*.2,x,y+s*.35);g.fill()}
+function tri(x,y,w,h,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.lineTo(x+w/2,y-h);g.lineTo(x+w,y);g.fill()}
+function chr(x,y,sil,f,run){const l=run?Math.sin(tt*14)*5:0;g.save();g.translate(x+13,y);g.scale(f,1);
+g.fillStyle=sil?'#7a3a1a':'#2b1b12';if(sil)g.fillRect(-13,6,8,34);
+g.fillStyle='#ffd9b8';g.beginPath();g.arc(0,10,10,0,7);g.fill();
+if(sil){g.fillStyle='#7a3a1a';g.beginPath();g.arc(0,8,11,3.1,6.3);g.fill();g.fillStyle='#ff3d8b';g.fillRect(-3,17,0,0);g.beginPath();g.moveTo(-8,22);g.lineTo(8,22);g.lineTo(15,40);g.lineTo(-15,40);g.fill();g.fillStyle='#ff9ad5';g.fillRect(-4,-2,8,5);g.fillStyle='#ffd9b8';g.fillRect(-6,40,4,0)}
+else{g.fillStyle='#2b1b12';g.beginPath();g.arc(0,7,11,3.1,6.3);g.fill();g.fillStyle='#2f7bff';g.fillRect(-9,20,18,12);g.fillStyle='#ff3d8b';g.fillRect(-9,19,18,3);g.fillStyle='#252a6e';g.fillRect(-8+l,32,7,8);g.fillRect(1-l,32,7,8)}
+g.fillStyle='#222';g.fillRect(3,9,2,3);g.restore()}
+function draw(){const L=LV[S.lv];
+const gr=g.createLinearGradient(0,0,0,HH);gr.addColorStop(0,L.sky[0]);gr.addColorStop(.55,L.sky[1]);gr.addColorStop(1,L.sky[2]);g.fillStyle=gr;g.fillRect(0,0,W,HH);
+for(let i=0;i<(L.night?40:0);i++){g.fillStyle='rgba(255,255,255,'+(.4+.4*Math.sin(tt*2+i))+')';g.fillRect((i*97)%W,(i*53)%200,2,2)}
+g.fillStyle=L.sun;g.beginPath();g.arc(600,270,60,0,7);g.fill();
+[[.15,L.mt[0],260,110],[.35,L.mt[1],200,80]].forEach(([sp,c,w,h])=>{const o=-(cam*sp)%w;for(let x=o-w;x<W+w;x+=w)tri(x,GY+10,w,h*1.4,c)});
+g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<6;i++){const x=((i*260-cam*.5+tt*8)%1600+1600)%1600-200;g.beginPath();g.ellipse(x,60+i%3*45,50,18,0,0,7);g.ellipse(x+30,52+i%3*45,34,16,0,0,7);g.fill()}
+if(S.lv==2){g.fillStyle='#fff';for(let i=0;i<60;i++)g.fillRect(((i*131-cam*.3+i%5*tt*6)%W+W)%W,(i*57+tt*(40+i%3*25))%HH,3,3)}if(S.lv==1){g.fillStyle='rgba(255,255,255,.4)';for(let i=0;i<8;i++)g.fillRect(((i*120-cam*.2+tt*20)%W+W)%W,GY-8-i%2*10,60,3)}
+g.save();g.translate(-cam,0);
+solids.forEach(s=>{if(s.x+s.w<cam||s.x>cam+W)return;if(s.pl){g.fillStyle='#ffd23f';g.fillRect(s.x,s.y,s.w,s.h);g.fillStyle='#ff5fa2';for(let x=s.x;x<s.x+s.w;x+=20)g.fillRect(x,s.y+4,10,8)}
+else{const gg=g.createLinearGradient(0,s.y,0,HH);gg.addColorStop(0,L.gb[0]);gg.addColorStop(1,L.gb[1]);g.fillStyle=gg;g.fillRect(s.x,s.y,s.w,s.h);g.fillStyle=L.gt;g.fillRect(s.x,s.y,s.w,12);for(let x=s.x;x<s.x+s.w;x+=24){g.beginPath();g.arc(x+12,s.y+12,12,0,3.15);g.fill();if(((x/24)|0)%3==0){g.fillStyle=['#ff3d8b','#fff','#ffe14d'][((x/24)|0)%9/3|0];g.beginPath();g.arc(x+12,s.y-4,5,0,7);g.fill();g.fillStyle=L.gt}}}});
+spikes.forEach(x=>{[0,12,24].forEach(o=>tri(x+o,GY,12,24,'#ff2e63'))});
+springs.forEach(x=>{g.fillStyle='#4de1ff';g.fillRect(x,GY-14,30,14);g.fillStyle='#fff';g.fillRect(x+4,GY-14,22,4)});
+g.font='22px serif';g.textAlign='center';
+hearts.forEach(h=>{if(!h.c)g.fillText('💖',h.x,h.y+Math.sin(tt*4+h.x)*4)});
+cps.forEach(c=>{g.fillText(c.d?'🌸':'🌷',c.x,GY-4);if(!c.d){g.font='34px serif';g.fillText('🏵️',c.x,GY-6);g.font='22px serif'}});
+en.forEach(e=>{if(e.d)return;if(e.k){g.fillStyle='#2b2d7a';g.beginPath();g.ellipse(e.x+17,e.y+11,10,9,0,0,7);g.fill();const w=Math.sin(tt*18)*8;tri(e.x,e.y+8-w,14,18,'#4a4fc4');tri(e.x+20,e.y+8-w,14,18,'#4a4fc4');g.fillStyle='#ff0';g.fillRect(e.x+12,e.y+6,3,3);g.fillRect(e.x+20,e.y+6,3,3)}
+else{g.fillStyle='#8b3fe0';g.beginPath();g.ellipse(e.x+15,e.y+16,16,13,0,3.14,0);g.fillRect(e.x-1,e.y+16,32,12);g.fill();g.fillStyle='#fff';g.fillRect(e.x+7,e.y+10,6,7);g.fillRect(e.x+18,e.y+10,6,7);g.fillStyle='#222';g.fillRect(e.x+9,e.y+13,3,4);g.fillRect(e.x+20,e.y+13,3,4);g.fillStyle='#6cf';g.fillRect(e.x+8,e.y+18,3,5)}});
+bul.forEach(b=>{g.fillStyle='#fff7a1';g.beginPath();g.arc(b.x,b.y,5,0,7);g.fill();g.fillStyle='#ff9f1c';g.fillRect(b.vx>0?b.x-16:b.x+6,b.y-2,10,4)});
+gre.forEach(n=>g.fillText('💣',n.x,n.y+6));
+exp.forEach(a=>{const r=120*(1-a.t/.45);g.globalAlpha=a.t/.45;g.fillStyle='#ff7a1a';g.beginPath();g.arc(a.x,a.y,r,0,7);g.fill();g.fillStyle='#ffe14d';g.beginPath();g.arc(a.x,a.y,r*.6,0,7);g.fill();g.globalAlpha=1});
+if(S.lv==0){chr(LEN-70,GY-40,1,-1,0);g.fillText('💌',LEN-70,GY-50+Math.sin(tt*3)*4)}else{g.font='70px serif';g.fillText(L.goal,LEN-70,GY);g.font='22px serif'}
+if(S.co&&hist.length){const h=hist[Math.max(0,hist.length-30)];chr(h.x,h.y,1,h.f,1)}
+if(!S.dead||S.dead%.2>.1){chr(p.x,p.y,0,p.f,p.on&&(K.L||K.R));g.fillStyle='#444';g.fillRect(p.f>0?p.x+20:p.x-10,p.y+20,16,6);g.fillStyle='#ffd23f';g.fillRect(p.f>0?p.x+34:p.x-10,p.y+20,2,6)}
+parts.forEach(a=>{g.globalAlpha=Math.max(0,a.t);g.fillText(a.e,a.x,a.y);g.globalAlpha=1});
+g.restore();
+g.fillStyle='rgba(0,0,0,.35)';g.fillRect(8,8,W-16,26);g.fillStyle='#fff';g.font='bold 15px system-ui';g.textAlign='left';g.fillText('❤️'.repeat(Math.max(0,S.lives))+'🖤'.repeat(6-Math.max(0,S.lives))+' 💖'+S.score,16,27);
+g.fillStyle='rgba(255,255,255,.3)';g.fillRect(230,16,540,10);g.fillStyle='#ff3d8b';g.fillRect(230,16,540*Math.min(1,p.x/(LEN-120)),10);g.textAlign='center';g.fillText('👩',770,28);g.fillText('🧑',230+540*Math.min(1,p.x/(LEN-120)),28)}
+mk(0);
+let last=performance.now();
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(!S.play){tt+=dt;if(!S.talk){p.x=60+(tt*40)%300}}else upd(dt);
+cam=Math.max(0,Math.min(LEN-W+100,p.x-300));const tx=ncd>0?Math.ceil(ncd)+'s':'💣',bgb=$('bg');if(bgb.textContent!==tx){bgb.textContent=tx;bgb.style.opacity=ncd>0?.55:1}draw()}
+requestAnimationFrame(loop);
+</script></body></html>
